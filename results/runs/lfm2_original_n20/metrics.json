@@ -1,0 +1,39 @@
+{
+  "when2call": {
+    "acuracia": 0.4167,
+    "macro_f1": 0.3374,
+    "tool_call_indevida": 0.75,
+    "acerto_tool_call": 0.95,
+    "acerto_request_for_info": 0.0,
+    "acerto_cannot_answer": 0.3
+  },
+  "toolace": {
+    "simples": {
+      "n": 20,
+      "called": 20,
+      "valid": 15,
+      "tools_ok": 15,
+      "args_%": 65.5,
+      "exact": 12,
+      "truncated": 0
+    },
+    "aninhada": {
+      "n": 20,
+      "called": 20,
+      "valid": 20,
+      "tools_ok": 16,
+      "args_%": 82.1,
+      "exact": 11,
+      "truncated": 0
+    },
+    "multipla": {
+      "n": 20,
+      "called": 20,
+      "valid": 17,
+      "tools_ok": 17,
+      "args_%": 76.7,
+      "exact": 11,
+      "truncated": 0
+    }
+  }
+}

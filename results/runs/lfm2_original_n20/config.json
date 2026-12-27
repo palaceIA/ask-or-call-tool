@@ -1,0 +1,16 @@
+{
+  "model": "lfm2",
+  "adapter": null,
+  "suite": "all",
+  "n": 20,
+  "name": "lfm2_original_n20",
+  "system_prompt": "You are a helpful assistant. Use the tools only when appropriate.",
+  "seed": 42,
+  "commit": "a6ecb645425dadc9a7a3a333e7e479a424a2987a",
+  "codigo_modificado": false,
+  "versoes": {
+    "torch": "2.16.0",
+    "transformers": "5.27.1",
+    "peft": "0.22.0"
+  }
+}
