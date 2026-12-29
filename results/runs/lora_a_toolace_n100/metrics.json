@@ -1,0 +1,31 @@
+{
+  "toolace": {
+    "simples": {
+      "n": 100,
+      "called": 97,
+      "valid": 96,
+      "tools_ok": 90,
+      "args_%": 80.5,
+      "exact": 76,
+      "truncated": 0
+    },
+    "aninhada": {
+      "n": 100,
+      "called": 100,
+      "valid": 98,
+      "tools_ok": 90,
+      "args_%": 78.7,
+      "exact": 60,
+      "truncated": 0
+    },
+    "multipla": {
+      "n": 100,
+      "called": 98,
+      "valid": 93,
+      "tools_ok": 71,
+      "args_%": 72.6,
+      "exact": 55,
+      "truncated": 0
+    }
+  }
+}

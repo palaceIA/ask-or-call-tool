@@ -1,0 +1,17 @@
+{
+  "model": "lfm2",
+  "adapter": "outputs/lora_a/final",
+  "suite": "toolace",
+  "n": 100,
+  "fresh": false,
+  "name": "lora_a_toolace_n100",
+  "system_prompt": "You are a helpful assistant. Use the tools only when appropriate.",
+  "seed": 42,
+  "commit": "3584ad38beb91fbf3ce97a743d5812e24dea9b48",
+  "codigo_modificado": true,
+  "versoes": {
+    "torch": "2.16.0",
+    "transformers": "5.27.1",
+    "peft": "0.22.0"
+  }
+}

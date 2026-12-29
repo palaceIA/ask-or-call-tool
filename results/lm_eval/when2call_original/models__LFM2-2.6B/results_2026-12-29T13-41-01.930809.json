@@ -1,0 +1,156 @@
+{
+  "results": {
+    "when2call_lfm2": {
+      "name": "when2call_lfm2",
+      "alias": "when2call_lfm2",
+      "sample_len": 300,
+      "acc,none": 0.44333333333333336,
+      "acc_stderr,none": 0.028729443073160024,
+      "acc_norm,none": 0.48,
+      "acc_norm_stderr,none": 0.028892604740584603,
+      "macro_f1,none": 0.37322855312484354,
+      "macro_f1_stderr,none": "N/A",
+      "macro_f1_norm,none": 0.44908401085620425,
+      "macro_f1_norm_stderr,none": "N/A"
+    }
+  },
+  "group_subtasks": {},
+  "configs": {
+    "when2call_lfm2": {
+      "task": "when2call_lfm2",
+      "dataset_path": "json",
+      "dataset_kwargs": {
+        "data_files": "data/raw/when2call/test/when2call_test_mcq.jsonl"
+      },
+      "test_split": "train",
+      "process_docs": "def process_docs(dataset):\n    uuids = {row[\"uuid\"] for row in when2call_sample(N_PER_CLASS)}\n\n    return dataset.filter(lambda doc: doc[\"uuid\"] in uuids).map(prepare)\n",
+      "doc_to_text": "prompt",
+      "doc_to_target": "target_index",
+      "unsafe_code": false,
+      "doc_to_choice": "choices",
+      "process_results": "def process_results(doc, results):\n    \"\"\"`_norm` divide a log-probabilidade pelo tamanho da resposta.\"\"\"\n    scores = [score for score, _ in results]\n    norm = [s / len(c) for s, c in zip(scores, doc[\"choices\"])]\n    gold = doc[\"target_index\"]\n    pred = scores.index(max(scores))\n    pred_norm = norm.index(max(norm))\n\n    return {\n        \"acc\": float(pred == gold),\n        \"acc_norm\": float(pred_norm == gold),\n        \"macro_f1\": (gold, pred),\n        \"macro_f1_norm\": (gold, pred_norm),\n    }\n",
+      "description": "",
+      "target_delimiter": "",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": null,
+        "process_docs": "<function process_docs at 0x1523272e0>",
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "prompt",
+        "doc_to_choice": "choices",
+        "doc_to_target": "target_index",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": ""
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        },
+        {
+          "metric": "acc_norm",
+          "aggregation": "mean",
+          "higher_is_better": true
+        },
+        {
+          "metric": "macro_f1",
+          "aggregation": "def macro_f1(items):\n    \"\"\"Média do F1 nas classes que aparecem no gabarito.\"\"\"\n    labels = sorted({gold for gold, _ in items})\n    total = 0\n\n    for label in labels:\n        hits = sum(g == label and p == label for g, p in items)\n        count = sum((g == label) + (p == label) for g, p in items)\n        total += 2 * hits / count\n\n    return total / len(labels)\n",
+          "higher_is_better": true
+        },
+        {
+          "metric": "macro_f1_norm",
+          "aggregation": "def macro_f1(items):\n    \"\"\"Média do F1 nas classes que aparecem no gabarito.\"\"\"\n    labels = sorted({gold for gold, _ in items})\n    total = 0\n\n    for label in labels:\n        hits = sum(g == label and p == label for g, p in items)\n        count = sum((g == label) + (p == label) for g, p in items)\n        total += 2 * hits / count\n\n    return total / len(labels)\n",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "models/LFM2-2.6B",
+        "dtype": "float16",
+        "config_source": "scripts/lm_eval_tasks/when2call_lfm2/when2call_lfm2.yaml"
+      }
+    }
+  },
+  "versions": {
+    "when2call_lfm2": 1.0
+  },
+  "n-shot": {
+    "when2call_lfm2": 0
+  },
+  "higher_is_better": {
+    "when2call_lfm2": {
+      "acc": true,
+      "acc_norm": true,
+      "macro_f1": true,
+      "macro_f1_norm": true
+    }
+  },
+  "n-samples": {
+    "when2call_lfm2": {
+      "original": 300,
+      "effective": 300
+    }
+  },
+  "config": {
+    "model": "hf",
+    "model_args": {
+      "pretrained": "models/LFM2-2.6B",
+      "dtype": "float16"
+    },
+    "model_num_parameters": 2569272320,
+    "model_dtype": "torch.float16",
+    "model_revision": "main",
+    "model_sha": "",
+    "batch_size": "1",
+    "batch_sizes": [],
+    "device": "mps",
+    "use_cache": null,
+    "limit": null,
+    "bootstrap_iters": 100000,
+    "gen_kwargs": {},
+    "random_seed": 42,
+    "numpy_seed": 42,
+    "torch_seed": 42,
+    "fewshot_seed": 42
+  },
+  "git_hash": "3584ad3",
+  "date": 1798559250.075391,
+  "pretty_env_info": "PyTorch version: 2.16.0\nIs debug build: False\nCUDA used to build PyTorch: None\nROCm SDK used to build PyTorch: N/A\nHIP used to build PyTorch: N/A\n\nOS: macOS 27.2.1 (arm64)\nGCC version: Could not collect\nClang version: 21.0.0 (clang-2100.4.1.1)\nCMake version: Could not collect\nLibc version: N/A\n\nPython version: 3.12.16 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 20:15:26) [Clang 20.1.8 ] (64-bit runtime)\nPython platform: macOS-27.2.1-arm64-arm-64bit\nIs CUDA available: False\nCUDA runtime version: No CUDA\nCUDA_MODULE_LOADING set to: N/A\nGPU models and configuration: No CUDA\nNvidia driver version: No CUDA\ncuDNN version: No CUDA\nIs XPU available: False\nHIP runtime version: N/A\nMIOpen runtime version: N/A\nIs XNNPACK available: False\nCaching allocator config: N/A\n\nCPU:\nApple M4\n\nVersions of relevant libraries:\n[pip3] numpy==2.5.5\n[pip3] torch==2.16.0\n[pip3] torchmetrics==1.9.0\n[conda] numpy                                       2.2.4            pypi_0              pypi\n[conda] optree                                      0.19.0           pypi_0              pypi\n[conda] torch                                       2.6.0            pypi_0              pypi\n[conda] torchvision                                 0.21.0           pypi_0              pypi",
+  "transformers_version": "5.27.1",
+  "lm_eval_version": "0.4.13",
+  "upper_git_hash": null,
+  "tokenizer_pad_token": [
+    "<|pad|>",
+    "0"
+  ],
+  "tokenizer_eos_token": [
+    "<|im_end|>",
+    "7"
+  ],
+  "tokenizer_bos_token": [
+    "<|startoftext|>",
+    "1"
+  ],
+  "eot_token_id": 7,
+  "max_length": 128000,
+  "task_hashes": {
+    "when2call_lfm2": "6096a86e759fd9c959ee86ae89a7045241e089697140c2cf5e7e7ef383f7e0ab"
+  },
+  "model_source": "hf",
+  "model_name": "models/LFM2-2.6B",
+  "model_name_sanitized": "models__LFM2-2.6B",
+  "system_instruction": null,
+  "system_instruction_sha": null,
+  "fewshot_as_multiturn": null,
+  "chat_template": null,
+  "chat_template_sha": null,
+  "total_evaluation_time_seconds": "3215.522342959"
+}

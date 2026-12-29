@@ -2,6 +2,7 @@
 
 python scripts/evaluate.py --model lfm2
 python scripts/evaluate.py --model lfm2 --adapter outputs/lora_a/final
+python scripts/evaluate.py --model lfm2 --suite when2call --n 100 --fresh
 """
 import argparse
 import json
@@ -20,17 +21,18 @@ import pandas as pd
 from tqdm.auto import tqdm
 
 from settings import CONFIGS
-from src.data import toolace_sample, when2call_sample
+from src.data import toolace_sample, when2call_fresh, when2call_sample
 from src.formats import FORMATS
 from src.metrics import classify, decision_metrics, params_metrics
 from src.models import generate, load_model
 from src.toolace import compare
 
 
-def run_when2call(model, tokenizer, fmt, n):
+def run_when2call(model, tokenizer, fmt, n, fresh=False):
+    sample = when2call_fresh(n) if fresh else when2call_sample(n)
     rows = []
 
-    for row in tqdm(when2call_sample(n), desc="when2call"):
+    for row in tqdm(sample, desc="when2call"):
         text, truncated = generate(
             model,
             tokenizer,
@@ -130,17 +132,28 @@ def parse_args():
         help="exemplos por classe ou nível (toolace: até 100)",
     )
     parser.add_argument(
+        "--fresh",
+        action="store_true",
+        help="when2call: só perguntas inéditas, para a confirmação final",
+    )
+    parser.add_argument(
         "--name",
         help="nome da rodada",
     )
-    return parser.parse_args()
+    args = parser.parse_args()
+
+    if args.fresh and args.suite != "when2call":
+        parser.error("--fresh exige --suite when2call")
+
+    return args
 
 
 def create_run(args):
     """Cria a pasta da rodada e registra como ela foi feita."""
     kind = "lora" if args.adapter else "original"
     now = f"{datetime.now():%Y%m%d-%H%M%S}"
-    name = args.name or f"{args.model}_{kind}_n{args.n}_{now}"
+    sample = "_fresh" if args.fresh else ""
+    name = args.name or f"{args.model}_{kind}_n{args.n}{sample}_{now}"
 
     # Falha se a pasta já existir, para não apagar outra rodada
     run_dir = Path("results/runs") / name
@@ -177,11 +190,13 @@ def main():
     metrics = {}
 
     for suite in suites:
+        options = {"fresh": True} if args.fresh else {}
         df, metrics[suite], table = SUITES[suite](
             model,
             tokenizer,
             fmt,
             args.n,
+            **options,
         )
         df.to_json(
             run_dir / f"{suite}.jsonl",

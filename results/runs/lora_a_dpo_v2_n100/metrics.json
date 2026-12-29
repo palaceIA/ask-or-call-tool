@@ -1,0 +1,10 @@
+{
+  "when2call": {
+    "acuracia": 0.75,
+    "macro_f1": 0.7521,
+    "tool_call_indevida": 0.115,
+    "acerto_tool_call": 0.73,
+    "acerto_request_for_info": 0.78,
+    "acerto_cannot_answer": 0.74
+  }
+}
